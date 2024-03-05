@@ -163,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
                         MainActivity.this,
                         requestCode,
                         new Intent(ACTION_MEDIA_CONTROL).putExtra(EXTRA_CONTROL_TYPE, controlType),
-                        0);
+                        PendingIntent.FLAG_IMMUTABLE);
         final Icon icon = Icon.createWithResource(MainActivity.this, iconId);
         actions.add(new RemoteAction(icon, title, title, intent));
 
@@ -179,7 +179,7 @@ public class MainActivity extends AppCompatActivity {
                                 new Intent(
                                         Intent.ACTION_VIEW,
                                         Uri.parse(getString(R.string.info_uri))),
-                                0)));
+                                PendingIntent.FLAG_IMMUTABLE)));
 
         mPictureInPictureParamsBuilder.setActions(actions);
 
