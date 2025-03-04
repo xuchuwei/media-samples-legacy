@@ -469,10 +469,16 @@ public class MovieView extends RelativeLayout {
                     new MediaPlayer.OnCompletionListener() {
                         @Override
                         public void onCompletion(MediaPlayer mediaPlayer) {
-                            adjustToggleState();
-                            setKeepScreenOn(false);
-                            if (mMovieListener != null) {
-                                mMovieListener.onMovieStopped();
+                            boolean REPLAY = true;
+
+                            if(REPLAY) {
+                                mMediaPlayer.start();
+                            } else {
+                                adjustToggleState();
+                                setKeepScreenOn(false);
+                                if (mMovieListener != null) {
+                                    mMovieListener.onMovieStopped();
+                                }
                             }
                         }
                     });
