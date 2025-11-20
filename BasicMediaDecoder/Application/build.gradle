@@ -2,11 +2,12 @@
 buildscript {
     repositories {
         google()
-        jcenter()
+        //jcenter()
+        mavenCentral()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.0'
+        classpath 'com.android.tools.build:gradle:8.7.2'
     }
 }
 
@@ -14,7 +15,8 @@ apply plugin: 'com.android.application'
 
 repositories {
     google()
-    jcenter()
+        //jcenter()
+        mavenCentral()
 }
 
 dependencies {
@@ -43,14 +45,16 @@ List<String> dirs = [
 android {
     compileSdkVersion 28
 
+    namespace "com.example.android.basicmediadecoder"
+
     defaultConfig {
         minSdkVersion 17
         targetSdkVersion 28
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_7
-        targetCompatibility JavaVersion.VERSION_1_7
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
 
     sourceSets {

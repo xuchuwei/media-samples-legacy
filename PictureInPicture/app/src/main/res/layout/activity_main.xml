@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:adjustViewBounds="true"
-        android:src="@raw/vid_bigbuckbunny"
+        android:src="@raw/vid_bigbuckbunny_60"
         android:title="@string/title_bigbuckbunny"/>
 
     <ScrollView

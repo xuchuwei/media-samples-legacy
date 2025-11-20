@@ -17,6 +17,7 @@
 apply plugin: 'com.android.application'
 
 android {
+    namespace 'com.example.android.mediarouter'
     compileSdkVersion 29
 
     defaultConfig {
@@ -25,12 +26,18 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_7
-        targetCompatibility JavaVersion.VERSION_1_7
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    buildToolsVersion '35.0.0'
 }
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'androidx.mediarouter:mediarouter:1.1.0'
+}
+
+repositories {
+    mavenCentral()
 }

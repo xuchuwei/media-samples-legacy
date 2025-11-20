@@ -10,6 +10,7 @@ import android.transition.TransitionManager;
 import android.util.AttributeSet;
 
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -37,6 +38,7 @@ public class GpuView extends RelativeLayout {
     private boolean mAdjustViewBounds;
 
     private final CubeRenderer mCubeRenderer;
+    private final RendererThreeShaderTest mRendererThreeShaderTest;
 
     private Handler mHandler = new Handler() {
 
@@ -53,6 +55,8 @@ public class GpuView extends RelativeLayout {
         }
 
     };
+
+    boolean mIsSecure = true;
 
     private void refreshFps() {
         Message refreshMsg = Message.obtain();
@@ -76,7 +80,21 @@ public class GpuView extends RelativeLayout {
 
         // Inflate the content
         inflate(context, R.layout.view_gpu, this);
-        mSurfaceView = findViewById(R.id.surface);
+        FrameLayout surface = findViewById(R.id.surface);
+
+        mCubeRenderer = new CubeRenderer(false);
+        mRendererThreeShaderTest = new RendererThreeShaderTest();
+
+        if(false) {
+            mSurfaceView = new VideoProcessingGLSurfaceView(context, mIsSecure, attrs);
+            mSurfaceView.setRenderer(mRendererThreeShaderTest);
+        } else {
+            mSurfaceView = new GLSurfaceView(context, attrs);
+            mSurfaceView.setRenderer(mCubeRenderer);
+        }
+
+        surface.addView(mSurfaceView);
+
         mShade = findViewById(R.id.shade);
         mToggle = findViewById(R.id.toggle);
         mFastForward = findViewById(R.id.fast_forward);
@@ -85,8 +103,7 @@ public class GpuView extends RelativeLayout {
 
         this.setId(R.id.gpu);
         mFps = findViewById(R.id.fps);
-        mCubeRenderer = new CubeRenderer(false);
-        mSurfaceView.setRenderer(mCubeRenderer);
+
         refreshFps();
     }
 

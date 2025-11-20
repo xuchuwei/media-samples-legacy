@@ -16,6 +16,8 @@
 
 package com.example.android.pictureinpicture.widget;
 
+import static android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE;
+
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.TypedArray;
@@ -28,6 +30,7 @@ import android.transition.TransitionManager;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.Surface;
+import android.view.SurfaceControl;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
@@ -441,6 +444,9 @@ public class MovieView extends RelativeLayout {
         mMediaPlayer = new MediaPlayer();
         mMediaPlayer.setSurface(surface);
         startVideo();
+
+        // xucw
+        surface.setFrameRate(24.0f , FRAME_RATE_COMPATIBILITY_FIXED_SOURCE);
     }
 
     /**
